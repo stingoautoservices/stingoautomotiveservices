@@ -99,7 +99,7 @@ This project is configured with a continuous deployment workflow in [`.github/wo
 
 - 📍 **Service Area:** Montgomery County & Bucks County, PA
 - 📞 **Phone:** [(215) 285-7648](tel:+12152857648)
-- ⏰ **Hours:** Monday – Saturday: 7:30 AM – 7:00 PM EST
+- ⏰ **Hours:** Weekdays: 5:30 PM - 8:00 PM EST | Weekends: 9:00 AM - 7:00 PM EST
 
 ---
 
