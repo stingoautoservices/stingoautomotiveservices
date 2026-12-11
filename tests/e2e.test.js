@@ -819,4 +819,28 @@ describe('Tier 4: Real-World Application Scenarios', () => {
     }
   });
 
+  it('4.5 should serve custom brand logo and favicon assets across all pages', async () => {
+    const logoRes = await httpRequest('/logo.png');
+    assert.strictEqual(logoRes.status, 200, 'logo.png must return 200');
+    assert.match(logoRes.headers['content-type'] || '', /image\/png/i);
+
+    const favPngRes = await httpRequest('/favicon.png');
+    assert.strictEqual(favPngRes.status, 200, 'favicon.png must return 200');
+    assert.match(favPngRes.headers['content-type'] || '', /image\/png/i);
+
+    const favIcoRes = await httpRequest('/favicon.ico');
+    assert.strictEqual(favIcoRes.status, 200, 'favicon.ico must return 200');
+    assert.match(favIcoRes.headers['content-type'] || '', /image\/x-icon/i);
+
+    const appleRes = await httpRequest('/apple-touch-icon.png');
+    assert.strictEqual(appleRes.status, 200, 'apple-touch-icon.png must return 200');
+    assert.match(appleRes.headers['content-type'] || '', /image\/png/i);
+
+    for (const [name, content] of Object.entries({ index: getIndexHtml(), terms: getTermsHtml(), privacy: getPrivacyHtml() })) {
+      assert.match(content, /class="brand-logo"/i, `${name} must render the brand-logo image`);
+      assert.match(content, /href="(?:\.\.\/)?favicon\.png"/i, `${name} must link to favicon.png`);
+      assert.match(content, /href="(?:\.\.\/)?favicon\.ico"/i, `${name} must link to favicon.ico`);
+    }
+  });
+
 });
